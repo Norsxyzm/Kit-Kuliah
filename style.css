@@ -1,9 +1,9 @@
 /* ============================================================
    KIT KULIAH — STYLE.CSS (LENGKAP FINAL)
-   - Ukuran HP (≤ 412px) dikecilin biar semua pas di Galaxy A33
-   - Nav tab HP bisa digeser ke samping
+   - HP: tombol header 2x2 rapi (Export | Import / Pengingat | Tema)
+   - HP: nav tab bisa digeser horizontal (Tugas → Dashboard)
+   - HP: ukuran dikecilin biar pas di Galaxy A33
    - Kalender: navigasi 1 baris: ◀ [2026] ▶ [Tahun Ini]
-   - Kalender: 12 bulan rata semua
    - Dark mode: ikon tanggal/jam putih
    ============================================================ */
 
@@ -533,7 +533,7 @@ input[type="date"], input[type="time"] { color-scheme: inherit; }
 }
 
 /* ============================================================
-   RESPONSIVE — HP (≤ 412px) — UKURAN DIKECILIN BIAR PAS
+   RESPONSIVE — HP (≤ 412px)
    ============================================================ */
 @media (max-width: 412px) {
   body { padding: 20px 10px 64px; }
@@ -544,54 +544,67 @@ input[type="date"], input[type="time"] { color-scheme: inherit; }
   .brand-icon svg { width: 30px; height: 30px; }
   .brand { gap: 7px; margin-bottom: 12px; }
 
-  /* Tombol header 2 kolom, lebih pendek & rapat */
+  /* ==== TOMBOL HEADER: 2x2 RAPI ==== */
   .header-actions {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 6px;
-    margin-bottom: 12px;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin: 0 0 14px 0 !important;
+    padding: 0 !important;
   }
   .header-actions .ghost-btn {
-    padding: 9px 8px;
-    font-size: 0.72rem;
-    border-radius: 10px;
-    justify-content: center;
-    width: 100%;
-    gap: 4px;
+    width: 100% !important;
+    min-height: 44px;
+    padding: 10px 8px !important;
+    font-size: 0.76rem !important;
+    border-radius: 11px !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
   }
-  .header-actions .ghost-btn.icon-btn { padding: 9px 8px; }
+  .header-actions .ghost-btn.icon-btn {
+    padding: 10px 8px !important;
+    font-size: 1rem !important;
+  }
 
-  /* Nav tab: scroll horizontal, tab lebih ringkas */
+  /* ==== NAV TAB: HORIZONTAL SCROLL ==== */
   nav {
-    display: flex;
-    justify-content: flex-start;
-    gap: 5px;
-    padding: 5px;
-    max-width: 100%;
-    margin: 0 0 16px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    scroll-snap-type: x proximity;
-    border-radius: 13px;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 5px !important;
+    padding: 5px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 0 16px 0 !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    touch-action: pan-x !important;
+    border-radius: 13px !important;
+    box-sizing: border-box !important;
   }
-  nav::-webkit-scrollbar { display: none; }
+  nav::-webkit-scrollbar { display: none !important; }
 
   .tab {
-    flex: 0 0 auto;
-    padding: 9px 13px;
-    font-size: 0.78rem;
-    border-radius: 10px;
-    white-space: nowrap;
-    scroll-snap-align: start;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: max-content !important;
+    padding: 9px 13px !important;
+    font-size: 0.78rem !important;
+    border-radius: 10px !important;
+    white-space: nowrap !important;
   }
-  .tab svg { display: none; }
+  .tab svg { display: none !important; }
 
   .section-head { margin-bottom: 12px; padding-bottom: 8px; }
   h2 { font-size: 1.05rem; }
 
-  /* Form: lebih ringkas */
   .task-form, .snippet-form, .schedule-form {
     padding: 12px;
     gap: 9px;
@@ -643,7 +656,7 @@ input[type="date"], input[type="time"] { color-scheme: inherit; }
   .schedule-time strong { font-size: 0.78rem; }
   .schedule-day-badge { font-size: 0.64rem; padding: 2px 5px; }
 
-  /* Navigasi kalender: 1 baris, ukuran pas */
+  /* Navigasi kalender: 1 baris */
   .calendar-nav { margin-bottom: 12px; }
   .calendar-nav-inner { gap: 5px; }
   .cal-nav-btn {
@@ -662,7 +675,6 @@ input[type="date"], input[type="time"] { color-scheme: inherit; }
   }
   .cal-today-btn { padding: 0 10px; font-size: 0.72rem; }
 
-  /* Kalender: lebih kecil & rapat */
   .calendar-year { grid-template-columns: 1fr; gap: 10px; }
   .cal-month { padding: 10px; border-radius: 12px; }
   .cal-month-title { font-size: 0.84rem; margin-bottom: 6px; }
@@ -670,21 +682,18 @@ input[type="date"], input[type="time"] { color-scheme: inherit; }
   .cal-grid { grid-template-rows: repeat(6, 32px); }
   .cal-day { font-size: 0.76rem; border-radius: 7px; }
 
-  /* Dashboard */
   .dash-grid { grid-template-columns: 1fr; gap: 10px; }
   .dash-card { padding: 13px 14px; border-radius: 12px; }
   .dash-big { font-size: 1.8rem; }
   .dash-card h3 { font-size: 0.68rem; margin-bottom: 8px; }
   .dash-list li { font-size: 0.76rem; gap: 6px; }
 
-  /* Modal */
   .modal { padding: 16px; border-radius: 13px; max-width: 100%; }
   .modal-head { margin-bottom: 12px; }
   .modal-head h3 { font-size: 0.92rem; }
   .modal-form input, .modal-form textarea { padding: 10px 12px; font-size: 0.84rem; }
   .modal-actions button { padding: 8px 14px; font-size: 0.8rem; }
 
-  /* Toast */
   .toast { bottom: 14px; padding: 9px 16px; font-size: 0.76rem; max-width: 92vw; text-align: center; }
 }
 
@@ -696,9 +705,9 @@ input[type="date"], input[type="time"] { color-scheme: inherit; }
   h1 { font-size: 1.3rem; }
   .brand-icon { width: 42px; height: 42px; }
   .brand-icon svg { width: 26px; height: 26px; }
-  .header-actions { gap: 5px; }
-  .header-actions .ghost-btn { font-size: 0.68rem; padding: 8px 6px; }
-  .tab { padding: 8px 11px; font-size: 0.74rem; }
+  .header-actions { gap: 6px !important; }
+  .header-actions .ghost-btn { font-size: 0.68rem !important; padding: 8px 6px !important; min-height: 40px; }
+  .tab { padding: 8px 11px !important; font-size: 0.74rem !important; }
   .task-item, .schedule-item { gap: 7px; padding: 9px 10px; }
   .cal-grid { grid-template-rows: repeat(6, 29px); }
   .cal-day { font-size: 0.72rem; }
