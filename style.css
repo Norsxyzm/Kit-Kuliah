@@ -545,25 +545,20 @@ input[type="date"], input[type="time"] { color-scheme: inherit; }
   .brand { gap: 7px; margin-bottom: 12px; }
 
   /* ==== TOMBOL HEADER: 2x2 RAPI ==== */
-  .header-actions {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 8px !important;
-    width: 100% !important;
-    margin: 0 0 14px 0 !important;
-    padding: 0 !important;
-  }
-  .header-actions .ghost-btn {
-    width: 100% !important;
-    min-height: 44px;
-    padding: 10px 8px !important;
-    font-size: 0.76rem !important;
-    border-radius: 11px !important;
-    justify-content: center !important;
-    gap: 4px !important;
-    margin: 0 !important;
-    box-sizing: border-box !important;
-  }
+   .header-actions {
+     display: grid;
+     grid-template-columns: repeat(2, 1fr);
+     gap: 6px;
+     margin-bottom: 12px;
+   }
+   .header-actions .ghost-btn {
+     padding: 9px 8px;
+     font-size: 0.72rem;
+     border-radius: 10px;
+     justify-content: center;
+     width: 100%;
+     gap: 4px;
+}
   .header-actions .ghost-btn.icon-btn {
     padding: 10px 8px !important;
     font-size: 1rem !important;
@@ -586,16 +581,15 @@ input[type="date"], input[type="time"] { color-scheme: inherit; }
   }
   nav::-webkit-scrollbar { display: none; }
 
-  .tab {
-    flex: 0 0 auto !important;
-    width: auto !important;
-    min-width: max-content !important;
-    padding: 9px 13px !important;
-    font-size: 0.78rem !important;
-    border-radius: 10px !important;
-    white-space: nowrap !important;
-  }
-  .tab svg { display: none !important; }
+.tab {
+  flex: 0 0 auto;
+  padding: 9px 13px;
+  font-size: 0.78rem;
+  border-radius: 10px;
+  white-space: nowrap;
+  scroll-snap-align: start;
+}
+.tab svg { display: none; }
 
   .section-head { margin-bottom: 12px; padding-bottom: 8px; }
   h2 { font-size: 1.05rem; }
@@ -700,9 +694,9 @@ input[type="date"], input[type="time"] { color-scheme: inherit; }
   h1 { font-size: 1.3rem; }
   .brand-icon { width: 42px; height: 42px; }
   .brand-icon svg { width: 26px; height: 26px; }
-  .header-actions { gap: 6px !important; }
-  .header-actions .ghost-btn { font-size: 0.68rem !important; padding: 8px 6px !important; min-height: 40px; }
-  .tab { padding: 8px 11px !important; font-size: 0.74rem !important; }
+   .header-actions { gap: 5px; }
+   .header-actions .ghost-btn { font-size: 0.68rem; padding: 8px 6px; }
+   .tab { padding: 8px 11px; font-size: 0.74rem; }
   .task-item, .schedule-item { gap: 7px; padding: 9px 10px; }
   .cal-grid { grid-template-rows: repeat(6, 29px); }
   .cal-day { font-size: 0.72rem; }
